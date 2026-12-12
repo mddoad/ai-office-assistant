@@ -269,8 +269,8 @@ AI services.
 Development checklist
 - [x] Choose a consistent visual style, typography, and spacing
   system.
-- [ ] Create the global application layout.
-- [ ] Build responsive sidebar/navigation.
+- [x] Create the global application layout.
+- [x] Build responsive sidebar/navigation.
 - [ ] Build dashboard page and summary cards using placeholder data.
 - [ ] Create chat page layout and message composer UI.
 - [ ] Create tasks page layout.
