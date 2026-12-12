@@ -272,7 +272,7 @@ Development checklist
 - [x] Create the global application layout.
 - [x] Build responsive sidebar/navigation.
 - [x] Build dashboard page and summary cards using placeholder data.
-- [ ] Create chat page layout and message composer UI.
+- [x] Create chat page layout and message composer UI.
 - [ ] Create tasks page layout.
 - [ ] Create meetings page placeholder.
 - [ ] Create documents page placeholder.
