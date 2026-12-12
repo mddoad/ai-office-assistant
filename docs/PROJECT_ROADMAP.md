@@ -292,17 +292,17 @@ workspace.
 
 ### Development checklist
 
--   [ ] Install or verify a supported Node.js LTS release.
--   [ ] Verify npm works in the VS Code terminal.
--   [ ] Verify Git works in the VS Code terminal.
--   [ ] Create the Next.js app with TypeScript, Tailwind, ESLint, App
+-   [x] Install or verify a supported Node.js LTS release.
+-   [x] Verify npm works in the VS Code terminal.
+-   [x] Verify Git works in the VS Code terminal.
+-   [x] Create the Next.js app with TypeScript, Tailwind, ESLint, App
     Router, and `src` directory.
--   [ ] Run the app locally.
--   [ ] Inspect the generated folder structure.
--   [ ] Understand the purpose of `package.json`.
--   [ ] Initialize Git if it is not already initialized.
--   [ ] Create the first commit.
--   [ ] Confirm `.env` files and secrets are excluded by `.gitignore`.
+-   [x] Run the app locally.
+-   [x] Inspect the generated folder structure.
+-   [x] Understand the purpose of `package.json`.
+-   [x] Initialize Git if it is not already initialized.
+-   [x] Create the first commit.
+-   [x] Confirm `.env` files and secrets are excluded by `.gitignore`.
 
 ### Suggested setup commands
 
@@ -343,10 +343,10 @@ Open `http://localhost:3000` in a browser.
 
 ### Acceptance checklist
 
--   [ ] `npm run dev` starts without errors.
--   [ ] The local app loads in a browser.
--   [ ] A clean Git status is available after committing.
--   [ ] No secret has been committed.
+-   [x] `npm run dev` starts without errors.
+-   [x] The local app loads in a browser.
+-   [x] A clean Git status is available after committing.
+-   [x] No secret has been committed.
 
 **Deliverable:** Running Next.js starter application under version
 control.
