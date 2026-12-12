@@ -216,10 +216,10 @@ Development checklist
         - Git: `2.53.0`
 - [x] Choose GitHub Copilot or Antigravity as the primary coding
   assistant.
-- [ ] Create a short README with setup instructions.
+- [x] Create a short README with setup instructions.
 Acceptance checklist
 - [x] Repository exists and opens in VS Code.
-- [ ] README explains how to install and run the app.
+- [x] README explains how to install and run the app.
 - [x] Roadmap is saved in the repository.
 Deliverable: Documented project scope and ready development
 workspace.
@@ -267,7 +267,7 @@ Phase 2 --- UI foundation and dashboard
 Objective: Create the visual shell and navigation before connecting
 AI services.
 Development checklist
-- [ ] Choose a consistent visual style, typography, and spacing
+- [x] Choose a consistent visual style, typography, and spacing
   system.
 - [ ] Create the global application layout.
 - [ ] Build responsive sidebar/navigation.
