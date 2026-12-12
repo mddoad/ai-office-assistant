@@ -274,7 +274,7 @@ Development checklist
 - [x] Build dashboard page and summary cards using placeholder data.
 - [x] Create chat page layout and message composer UI.
 - [x] Create tasks page layout.
-- [ ] Create meetings page placeholder.
+- [x] Create meetings page placeholder.
 - [ ] Create documents page placeholder.
 - [ ] Add loading, empty, and error states.
 - [ ] Check keyboard navigation and basic accessibility.
