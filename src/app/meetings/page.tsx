@@ -58,7 +58,7 @@ const meetings: Meeting[] = [
 ];
 
 const statusClasses: Record<MeetingStatus, string> = {
-  Upcoming: "bg-primary/10 text-primary",
+  Upcoming: "bg-primary/5 text-primary",
   Completed: "bg-emerald-50 text-emerald-700",
 };
 

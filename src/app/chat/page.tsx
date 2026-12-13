@@ -45,7 +45,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
       >
         <p
           className={`text-xs font-semibold ${
-            isAssistant ? "text-primary" : "text-white/80"
+            isAssistant ? "text-primary" : "text-white"
           }`}
         >
           {message.speaker}
@@ -149,7 +149,7 @@ export default function ChatPage() {
               id="chat-message"
               rows={2}
               placeholder="Ask me anything about your work..."
-              className="max-h-32 min-h-12 w-full resize-y rounded-control border border-border bg-surface px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="max-h-32 min-h-12 w-full resize-y rounded-control border border-border bg-surface px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary"
             />
           </div>
           <button

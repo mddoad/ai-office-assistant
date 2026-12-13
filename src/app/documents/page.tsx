@@ -85,7 +85,7 @@ const documents: DocumentItem[] = [
 
 const fileTypeClasses: Record<FileType, string> = {
   PDF: "bg-rose-50 text-rose-700",
-  DOCX: "bg-primary/10 text-primary",
+  DOCX: "bg-primary/5 text-primary",
   XLSX: "bg-emerald-50 text-emerald-700",
   PPTX: "bg-amber-50 text-amber-700",
 };

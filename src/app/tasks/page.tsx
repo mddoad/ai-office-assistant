@@ -66,7 +66,7 @@ const tasks: Task[] = [
 
 const statusClasses: Record<TaskStatus, string> = {
   Pending: "bg-background text-muted-foreground ring-1 ring-inset ring-border",
-  "In Progress": "bg-primary/10 text-primary",
+  "In Progress": "bg-primary/5 text-primary",
   Completed: "bg-emerald-50 text-emerald-700",
 };
 

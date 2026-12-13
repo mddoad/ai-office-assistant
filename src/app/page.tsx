@@ -74,7 +74,7 @@ const activities = [
 ];
 
 const taskStatusClasses: Record<TaskStatus, string> = {
-  "In progress": "bg-primary/10 text-primary",
+  "In progress": "bg-primary/5 text-primary",
   Pending: "bg-background text-muted-foreground ring-1 ring-inset ring-border",
   Completed: "bg-emerald-50 text-emerald-700",
 };
@@ -153,7 +153,7 @@ export default function Home() {
             Here&apos;s what&apos;s happening across your office today.
           </p>
         </div>
-        <span className="w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+        <span className="w-fit rounded-full bg-primary/5 px-3 py-1 text-xs font-medium text-primary">
           Sample data
         </span>
       </header>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 type AppShellProps = {
   children: ReactNode;
@@ -16,7 +17,7 @@ export function AppShell({ children }: AppShellProps) {
       <div className="flex min-h-screen flex-col bg-background text-foreground md:flex-row">
         <aside
           aria-label="Application sidebar"
-          className="flex w-full shrink-0 items-center justify-between border-b border-border bg-surface px-5 py-4 md:min-h-screen md:w-60 md:flex-col md:items-stretch md:justify-start md:border-b-0 md:border-r md:px-6 md:py-7"
+          className="w-full shrink-0 border-b border-border bg-surface px-5 py-4 md:min-h-screen md:w-60 md:border-b-0 md:border-r md:px-6 md:py-7"
         >
           <div>
             <p className="text-sm font-semibold tracking-tight text-foreground">
@@ -26,17 +27,29 @@ export function AppShell({ children }: AppShellProps) {
               Personal workspace
             </p>
           </div>
-          <p className="text-xs text-muted-foreground md:hidden">
-            Navigation coming soon
-          </p>
-          <div className="mt-10 hidden md:block">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <nav aria-label="Main navigation" className="mt-4 md:mt-10">
+            <p className="mb-3 hidden text-xs font-semibold uppercase tracking-wide text-muted-foreground md:block">
               Navigation
             </p>
-            <p className="mt-3 rounded-control bg-background px-3 py-2 text-sm text-muted-foreground">
-              Navigation coming soon
-            </p>
-          </div>
+            <ul className="flex gap-2 overflow-x-auto pb-1 md:flex-col md:overflow-visible">
+              {[
+                { href: "/", label: "Dashboard" },
+                { href: "/chat", label: "AI Assistant" },
+                { href: "/tasks", label: "Tasks" },
+                { href: "/meetings", label: "Meetings" },
+                { href: "/documents", label: "Documents" },
+              ].map((item) => (
+                <li key={item.href} className="shrink-0">
+                  <Link
+                    href={item.href}
+                    className="block rounded-control px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
           <header
