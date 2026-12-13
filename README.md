@@ -13,7 +13,7 @@ Priorities for the prototype:
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) and npm
+- [Node.js](https://nodejs.org/) 22 or later and npm
 
 ## Installation
 
@@ -25,9 +25,18 @@ npm install
 
 ## Environment Variables
 
-The application currently requires no environment variables. The
-`.env.example` file documents this and can be used as a template when
-configuration is added later.
+The generic Phase 3 helper in `src/lib/server/config.ts` does not require
+environment variables for its original functionality. Separately, the
+Supabase integration requires:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+
+Configure both variables in the root `.env.local` file for local
+development. The Supabase proxy uses them on matched requests to create its
+client and refresh sessions. The URL and publishable key are intended to be
+public and may be used by the browser client. The `.env.example` file
+contains safe placeholders for these settings.
 
 To create a local environment file from the template, run this from the
 project directory:
@@ -42,10 +51,11 @@ In PowerShell, use:
 Copy-Item .env.example .env.local
 ```
 
-No `.env.local` file is needed to run the application today. If you add real
-credentials in the future, store them only in `.env.local` or a secret
-manager. `.env.local` and other real environment files are ignored by Git
-and must never be committed. Never put real secrets in `.env.example`.
+Set both values in `.env.local` from your Supabase project's API settings.
+Never put a service-role key, secret key, database password, or other secret
+in a `NEXT_PUBLIC_*` variable or in `.env.example`. Keep secrets only in
+`.env.local` or a secret manager. `.env.local` and other real environment
+files are ignored by Git and must never be committed.
 
 ## Start the Development Server
 
@@ -76,6 +86,21 @@ The reusable server-side helpers are in `src/lib/server/`. They import
 - [`logger.ts`](src/lib/server/logger.ts) provides timestamped `info`,
   `warn`, and `error` logs using short event names and allowlisted error
   codes. Do not pass request data, secrets, or exception objects to it.
+
+### Supabase clients and session refresh
+
+- `src/lib/supabase/client.ts` creates a browser client using only the public
+  Supabase URL and publishable key.
+- `src/lib/supabase/server.ts` creates a request-scoped server client using
+  Next.js cookies. Server Components can read cookies but cannot write them.
+- `src/proxy.ts` uses Next.js 16's Proxy convention to refresh Supabase
+  sessions with `getClaims()` and copy updated cookies and cache headers to
+  the response. It refreshes sessions but does not protect routes or add
+  authentication pages.
+
+The Supabase clients validate the required public environment variables
+without exposing their values in configuration errors. Never use a
+service-role or secret key in browser code.
 
 ## Health Check API
 

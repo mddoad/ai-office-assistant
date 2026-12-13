@@ -223,7 +223,9 @@ Acceptance checklist
 - [x] Roadmap is saved in the repository.
 Deliverable: Documented project scope and ready development
 workspace.
+
 Phase 1 --- Local project setup
+
 Objective: Create and run the Next.js application locally.
 Development checklist
 - [x] Install or verify a supported Node.js LTS release.
@@ -263,7 +265,9 @@ Acceptance checklist
 - [x] No secret has been committed.
 Deliverable: Running Next.js starter application under version
 control.
+
 Phase 2 --- UI foundation and dashboard
+
 Objective: Create the visual shell and navigation before connecting
 AI services.
 Development checklist
@@ -284,26 +288,30 @@ Acceptance checklist
 - [x] Forms and buttons have labels and usable focus states.
 - [x] Layout is usable at common mobile and desktop widths.
 Deliverable: Navigable UI prototype with placeholder data.
+
 Phase 3 --- Backend foundations and configuration
+
 Objective: Add safe server-side application structure and
 environment configuration.
 Development checklist
-- [ ] Define local environment variables.
-- [ ] Document required variable names in .env.example without real
+- [x] Define local environment variables.
+- [x] Document required variable names in .env.example without real
   values.
-- [ ] Keep real secrets only in .env.local or a secret manager.
-- [ ] Create reusable server-side configuration helpers.
-- [ ] Create API route conventions and consistent error responses.
-- [ ] Add request validation schemas.
-- [ ] Add basic logging without logging secrets or sensitive content.
-- [ ] Document local setup and environment variables.
+- [x] Keep real secrets only in .env.local or a secret manager.
+- [x] Create reusable server-side configuration helpers.
+- [x] Create API route conventions and consistent error responses.
+- [x] Add request validation schemas.
+- [x] Add basic logging without logging secrets or sensitive content.
+- [x] Document local setup and environment variables.
 Acceptance checklist
-- [ ] App fails safely when required configuration is missing.
-- [ ] No secret is committed to Git.
-- [ ] Invalid API input receives a controlled error.
-- [ ] Server errors do not expose sensitive implementation details.
+- [x] App fails safely when required configuration is missing.
+- [x] No secret is committed to Git.
+- [x] Invalid API input receives a controlled error.
+- [x] Server errors do not expose sensitive implementation details.
 Deliverable: Safe backend foundation.
+
 Phase 4 --- Supabase database and authentication
+
 Objective: Persist user data and protect it by user identity.
 Development checklist
 - [ ] Create a Supabase project.
@@ -324,7 +332,9 @@ Acceptance checklist
 - [ ] RLS is enabled and tested for relevant tables.
 Deliverable: Authenticated application with protected database
 records.
+
 Phase 5 --- Task management
+
 Objective: Deliver the first useful office feature before adding AI
 actions.
 Development checklist
@@ -342,7 +352,9 @@ Acceptance checklist
 - [ ] Users can access only their own tasks.
 - [ ] Loading, empty, success, and error states work.
 Deliverable: Task manager backed by Supabase.
+
 Phase 6 --- AI chat foundation
+
 Objective: Connect the AI model to a safe chat experience.
 Development checklist
 - [ ] Create an OpenAI API account and configure a server-side API
@@ -364,7 +376,9 @@ Acceptance checklist
 - [ ] Errors are understandable and do not expose secrets.
 - [ ] AI usage is observable enough to manage cost.
 Deliverable: Persistent AI chat assistant.
+
 Phase 7 --- Agent tools and safe actions
+
 Objective: Allow the AI to request specific application actions
 through controlled tools.
 Development checklist
@@ -389,7 +403,9 @@ Acceptance checklist
   successful.
 - [ ] Important tool actions appear in the audit log.
 Deliverable: AI agent that can safely manage tasks.
+
 Phase 8 --- Document assistant and RAG
+
 Objective: Let users ask questions about their own uploaded office
 documents.
 Development checklist
@@ -411,7 +427,9 @@ Acceptance checklist
 - [ ] Untrusted document instructions cannot override system rules or
   permissions.
 Deliverable: Document-aware AI assistant.
+
 Phase 9 --- Email assistant integration
+
 Objective: Add email assistance through an explicitly connected
 provider account.
 Development checklist
@@ -434,7 +452,9 @@ Acceptance checklist
 - [ ] No email is sent without explicit approval.
 - [ ] Provider failures are shown accurately.
 Deliverable: Connected email assistant with approval-gated sending.
+
 Phase 10 --- Calendar and meeting assistant
+
 Objective: Add calendar visibility and meeting actions safely.
 Development checklist
 - [ ] Choose calendar provider and review current API/OAuth
@@ -454,7 +474,9 @@ Acceptance checklist
 - [ ] Provider errors and unavailable slots are handled clearly.
 - [ ] Disconnected or expired accounts fail safely.
 Deliverable: Meeting assistant with controlled calendar actions.
+
 Phase 11 --- Reports, automation, and notifications
+
 Objective: Combine office data into useful summaries and repeatable
 workflows.
 Development checklist
@@ -477,7 +499,9 @@ Acceptance checklist
 - [ ] Repeated webhook delivery does not create unintended duplicate
   actions.
 Deliverable: Useful reports and at least one monitored automation.
+
 Phase 12 --- Security, quality, and production readiness
+
 Objective: Harden the product before real users depend on it.
 Development checklist
 - [ ] Review authentication and authorization on every server
@@ -504,7 +528,9 @@ Acceptance checklist
 - [ ] No known critical security issue remains open.
 - [ ] Recovery and rollback steps are documented.
 Deliverable: Tested release candidate.
+
 Phase 13 --- Deployment and launch
+
 Objective: Deploy the app and operate it safely in production.
 Development checklist
 - [ ] Choose production hosting.
