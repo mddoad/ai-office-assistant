@@ -2,6 +2,44 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
 
+const PROTECTED_ROUTE_PREFIXES = [
+  "/chat",
+  "/tasks",
+  "/meetings",
+  "/documents",
+];
+const PRIVATE_CACHE_CONTROL = "private, no-store, max-age=0, must-revalidate";
+
+function isProtectedRoute(pathname: string): boolean {
+  return (
+    pathname === "/" ||
+    PROTECTED_ROUTE_PREFIXES.some(
+      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+    )
+  );
+}
+
+function copyAuthResponseState(
+  source: NextResponse,
+  destination: NextResponse,
+): void {
+  source.cookies.getAll().forEach((cookie) => {
+    destination.cookies.set(cookie);
+  });
+
+  for (const name of ["cache-control", "expires", "pragma"]) {
+    const value = source.headers.get(name);
+    if (value) {
+      destination.headers.set(name, value);
+    }
+  }
+}
+
+function preventCaching(response: NextResponse): void {
+  response.headers.set("Cache-Control", PRIVATE_CACHE_CONTROL);
+  response.headers.set("Pragma", "no-cache");
+}
+
 export async function proxy(request: NextRequest) {
   const { url, publishableKey } = getSupabasePublicConfig();
   let supabaseResponse = NextResponse.next({ request });
@@ -29,7 +67,20 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  await supabase.auth.getClaims();
+  const { data, error } = await supabase.auth.getClaims();
+
+  if (isProtectedRoute(request.nextUrl.pathname)) {
+    preventCaching(supabaseResponse);
+
+    if (error || typeof data?.claims?.sub !== "string") {
+      const loginResponse = NextResponse.redirect(
+        new URL("/login", request.url),
+      );
+      copyAuthResponseState(supabaseResponse, loginResponse);
+      preventCaching(loginResponse);
+      return loginResponse;
+    }
+  }
 
   return supabaseResponse;
 }

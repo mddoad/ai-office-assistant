@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { signOut } from "@/app/actions/auth";
 
 type AppShellProps = {
   children: ReactNode;
@@ -48,6 +49,16 @@ export function AppShell({ children }: AppShellProps) {
                   </Link>
                 </li>
               ))}
+              <li className="shrink-0">
+                <form action={signOut}>
+                  <button
+                    type="submit"
+                    className="block w-full rounded-control px-3 py-2 text-left text-sm text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+                  >
+                    Sign out
+                  </button>
+                </form>
+              </li>
             </ul>
           </nav>
         </aside>
