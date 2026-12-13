@@ -314,15 +314,15 @@ Phase 4 --- Supabase database and authentication
 
 Objective: Persist user data and protect it by user identity.
 Development checklist
-- [ ] Create a Supabase project.
-- [ ] Connect the app using the project URL and appropriate
+- [x] Create a Supabase project.
+- [x] Connect the app using the project URL and appropriate
   publishable/anon key.
 - [ ] Implement sign-up and sign-in.
 - [ ] Implement sign-out and password recovery.
-- [ ] Create user profile table.
-- [ ] Create tasks table.
-- [ ] Create conversations and messages tables.
-- [ ] Create audit/activity table.
+- [x] Create user profile table.
+- [x] Create tasks table.
+- [x] Create conversations and messages tables.
+- [x] Create audit/activity table.
 - [ ] Enable and test Row Level Security policies.
 - [ ] Add protected routes and session handling.
 Acceptance checklist
