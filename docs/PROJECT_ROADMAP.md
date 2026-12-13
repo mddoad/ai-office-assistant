@@ -276,13 +276,13 @@ Development checklist
 - [x] Create tasks page layout.
 - [x] Create meetings page placeholder.
 - [x] Create documents page placeholder.
-- [ ] Add loading, empty, and error states.
-- [ ] Check keyboard navigation and basic accessibility.
+- [x] Add loading, empty, and error states.
+- [x] Check keyboard navigation and basic accessibility.
 Acceptance checklist
-- [ ] Navigation works on desktop and mobile.
-- [ ] All planned pages load without runtime errors.
-- [ ] Forms and buttons have labels and usable focus states.
-- [ ] Layout is usable at common mobile and desktop widths.
+- [x] Navigation works on desktop and mobile.
+- [x] All planned pages load without runtime errors.
+- [x] Forms and buttons have labels and usable focus states.
+- [x] Layout is usable at common mobile and desktop widths.
 Deliverable: Navigable UI prototype with placeholder data.
 Phase 3 --- Backend foundations and configuration
 Objective: Add safe server-side application structure and
