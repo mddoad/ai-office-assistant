@@ -1,3 +1,5 @@
+import { EmptyState } from "@/components/async-state";
+
 type ChatMessage = {
   speaker: "You" | "AI Assistant";
   content: string;
@@ -111,9 +113,21 @@ export default function ChatPage() {
           </div>
 
           <div className="flex flex-1 flex-col gap-5 overflow-y-auto p-4 sm:p-6">
-            {messages.map((message) => (
-              <MessageBubble key={`${message.speaker}-${message.time}`} message={message} />
-            ))}
+            {messages.length > 0 ? (
+              messages.map((message) => (
+                <MessageBubble
+                  key={`${message.speaker}-${message.time}`}
+                  message={message}
+                />
+              ))
+            ) : (
+              <EmptyState
+                icon="chat"
+                title="Start a conversation"
+                description="Your messages with the AI Assistant will appear here."
+                className="my-auto"
+              />
+            )}
           </div>
         </section>
       </div>

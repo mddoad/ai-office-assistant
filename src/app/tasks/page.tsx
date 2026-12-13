@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { EmptyState } from "@/components/async-state";
 
 type TaskStatus = "Pending" | "In Progress" | "Completed";
 type TaskPriority = "High" | "Medium" | "Low";
@@ -264,11 +265,19 @@ export default function TasksPage() {
             {tasks.length} tasks
           </p>
         </div>
-        <ul className="grid gap-4 xl:grid-cols-2">
-          {tasks.map((task) => (
-            <TaskItem key={task.title} task={task} />
-          ))}
-        </ul>
+        {tasks.length > 0 ? (
+          <ul className="grid gap-4 xl:grid-cols-2">
+            {tasks.map((task) => (
+              <TaskItem key={task.title} task={task} />
+            ))}
+          </ul>
+        ) : (
+          <EmptyState
+            icon="tasks"
+            title="No tasks yet"
+            description="When tasks are added to your workspace, they will show up here."
+          />
+        )}
       </section>
     </div>
   );

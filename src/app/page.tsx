@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { EmptyState } from "@/components/async-state";
 
 type TaskStatus = "In progress" | "Pending" | "Completed";
 
@@ -168,39 +169,57 @@ export default function Home() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <DashboardPanel title="Recent Tasks" headingId="recent-tasks-heading">
-          <ul className="mt-5 divide-y divide-border">
-            {tasks.map((task) => (
-              <li
-                key={task.title}
-                className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="min-w-0">
-                  <p className="font-medium text-foreground">{task.title}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {task.due}
-                  </p>
-                </div>
-                <TaskStatusBadge status={task.status} />
-              </li>
-            ))}
-          </ul>
+          {tasks.length > 0 ? (
+            <ul className="mt-5 divide-y divide-border">
+              {tasks.map((task) => (
+                <li
+                  key={task.title}
+                  className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="min-w-0">
+                    <p className="font-medium text-foreground">{task.title}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {task.due}
+                    </p>
+                  </div>
+                  <TaskStatusBadge status={task.status} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <EmptyState
+              icon="tasks"
+              title="No recent tasks"
+              description="Tasks will appear here when they are added to your workspace."
+              className="mt-5"
+            />
+          )}
         </DashboardPanel>
 
         <DashboardPanel
           title="Upcoming Meetings"
           headingId="upcoming-meetings-heading"
         >
-          <ul className="mt-5 divide-y divide-border">
-            {meetings.map((meeting) => (
-              <li key={meeting.title} className="py-4 first:pt-0 last:pb-0">
-                <p className="font-medium text-foreground">{meeting.title}</p>
-                <p className="mt-1 text-sm text-primary">{meeting.time}</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {meeting.location}
-                </p>
-              </li>
-            ))}
-          </ul>
+          {meetings.length > 0 ? (
+            <ul className="mt-5 divide-y divide-border">
+              {meetings.map((meeting) => (
+                <li key={meeting.title} className="py-4 first:pt-0 last:pb-0">
+                  <p className="font-medium text-foreground">{meeting.title}</p>
+                  <p className="mt-1 text-sm text-primary">{meeting.time}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {meeting.location}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <EmptyState
+              icon="calendar"
+              title="No upcoming meetings"
+              description="Your upcoming meetings will appear here once they are scheduled."
+              className="mt-5"
+            />
+          )}
         </DashboardPanel>
 
         <DashboardPanel
@@ -208,25 +227,37 @@ export default function Home() {
           headingId="recent-activity-heading"
           className="lg:col-span-2"
         >
-          <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {activities.map((activity) => (
-              <li key={`${activity.action}-${activity.item}`} className="flex gap-3">
-                <span
-                  aria-hidden="true"
-                  className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary"
-                />
-                <div className="min-w-0">
-                  <p className="text-sm text-foreground">
-                    <span className="font-medium">{activity.action}</span>{" "}
-                    {activity.item}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {activity.time}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          {activities.length > 0 ? (
+            <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {activities.map((activity) => (
+                <li
+                  key={`${activity.action}-${activity.item}`}
+                  className="flex gap-3"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-sm text-foreground">
+                      <span className="font-medium">{activity.action}</span>{" "}
+                      {activity.item}
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {activity.time}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <EmptyState
+              icon="activity"
+              title="No recent activity"
+              description="Workspace activity will appear here as work gets done."
+              className="mt-5"
+            />
+          )}
         </DashboardPanel>
       </div>
     </div>

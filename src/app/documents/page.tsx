@@ -1,3 +1,5 @@
+import { EmptyState } from "@/components/async-state";
+
 type FileType = "PDF" | "DOCX" | "XLSX" | "PPTX";
 
 type DocumentItem = {
@@ -265,11 +267,19 @@ export default function DocumentsPage() {
             {documents.length} documents
           </p>
         </div>
-        <ul className="grid gap-4 xl:grid-cols-2">
-          {documents.map((document) => (
-            <DocumentCard key={document.name} document={document} />
-          ))}
-        </ul>
+        {documents.length > 0 ? (
+          <ul className="grid gap-4 xl:grid-cols-2">
+            {documents.map((document) => (
+              <DocumentCard key={document.name} document={document} />
+            ))}
+          </ul>
+        ) : (
+          <EmptyState
+            icon="documents"
+            title="No documents yet"
+            description="Documents added to your workspace will appear here."
+          />
+        )}
       </section>
     </div>
   );

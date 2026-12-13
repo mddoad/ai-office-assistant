@@ -1,3 +1,5 @@
+import { EmptyState } from "@/components/async-state";
+
 type MeetingStatus = "Upcoming" | "Completed";
 type MeetingType = "Online" | "In-person";
 
@@ -176,11 +178,23 @@ function MeetingSection({
           {meetings.length} {meetings.length === 1 ? "meeting" : "meetings"}
         </p>
       </div>
-      <ul className="grid gap-4 xl:grid-cols-2">
-        {meetings.map((meeting) => (
-          <MeetingCard key={meeting.title} meeting={meeting} />
-        ))}
-      </ul>
+      {meetings.length > 0 ? (
+        <ul className="grid gap-4 xl:grid-cols-2">
+          {meetings.map((meeting) => (
+            <MeetingCard key={meeting.title} meeting={meeting} />
+          ))}
+        </ul>
+      ) : (
+        <EmptyState
+          icon="calendar"
+          title={title === "Upcoming Meetings" ? "No upcoming meetings" : "No completed meetings"}
+          description={
+            title === "Upcoming Meetings"
+              ? "Newly scheduled meetings will appear here."
+              : "Completed meetings will appear here after they take place."
+          }
+        />
+      )}
     </section>
   );
 }
