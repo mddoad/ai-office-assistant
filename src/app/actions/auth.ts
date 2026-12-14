@@ -55,6 +55,8 @@ const INVALID_SIGN_UP_MESSAGE =
   "We couldn't create your account. Check your details and try again.";
 const GENERIC_RECOVERY_MESSAGE =
   "If an account exists for that email, a recovery link will be sent.";
+const GOOGLE_SIGN_IN_ERROR_MESSAGE =
+  "We couldn't start Google sign-in. Please try again.";
 
 function formValue(formData: FormData, name: string, fallback = ""): unknown {
   return formData.get(name) ?? fallback;
@@ -127,6 +129,40 @@ export async function signIn(formData: FormData): Promise<AuthActionResult> {
   }
 
   redirect("/");
+}
+
+export async function signInWithGoogle(
+  formData: FormData,
+): Promise<AuthActionResult> {
+  const origin = await getRequestOrigin();
+
+  if (!origin) {
+    return invalidForm(GOOGLE_SIGN_IN_ERROR_MESSAGE);
+  }
+
+  const redirectTo = getSafeRedirectPath(formValue(formData, "next", "/"));
+  const callbackUrl = new URL(getAuthCallbackUrl(origin, redirectTo));
+  callbackUrl.searchParams.set("flow", "google");
+
+  const supabase = await createClient();
+  let authUrl: string;
+
+  try {
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: callbackUrl.toString() },
+    });
+
+    if (error || !data.url) {
+      return invalidForm(GOOGLE_SIGN_IN_ERROR_MESSAGE);
+    }
+
+    authUrl = data.url;
+  } catch {
+    return invalidForm(GOOGLE_SIGN_IN_ERROR_MESSAGE);
+  }
+
+  redirect(authUrl);
 }
 
 export async function signOut(): Promise<void> {

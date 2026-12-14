@@ -6,6 +6,7 @@ import { z } from "zod";
 import {
   requestPasswordRecovery,
   signIn,
+  signInWithGoogle,
   signUp,
   updatePassword,
 } from "@/app/actions/auth";
@@ -144,28 +145,54 @@ function FieldError({
   );
 }
 
-function GoogleSignInNotice() {
+function GoogleSignInButton({
+  action,
+  isPending,
+  message,
+  next,
+}: {
+  action: (formData: FormData) => void;
+  isPending: boolean;
+  message: string;
+  next: string;
+}) {
   return (
     <div className="mt-6">
-      <button
-        type="button"
-        disabled
-        aria-describedby="google-sign-in-status"
-        className="min-h-11 w-full cursor-not-allowed rounded-control border border-border bg-background px-4 text-sm font-medium text-muted-foreground"
-      >
-        Continue with Google
-      </button>
-      <p
-        id="google-sign-in-status"
-        className="mt-2 text-center text-xs text-muted-foreground"
-      >
-        Google sign-in is not configured yet.
-      </p>
+      <form action={action}>
+        <input type="hidden" name="next" value={next} />
+        <button
+          type="submit"
+          disabled={isPending}
+          aria-busy={isPending}
+          aria-describedby={message ? "google-sign-in-error" : undefined}
+          className="min-h-11 w-full rounded-control border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-background/70 disabled:cursor-wait disabled:opacity-70"
+        >
+          {isPending ? "Connecting to Google..." : "Continue with Google"}
+        </button>
+      </form>
+      {message && (
+        <p
+          id="google-sign-in-error"
+          role="alert"
+          aria-live="polite"
+          className="mt-2 text-center text-sm text-rose-700"
+        >
+          {message}
+        </p>
+      )}
     </div>
   );
 }
 
-export function AuthForm({ mode }: { mode: AuthFormMode }) {
+export function AuthForm({
+  mode,
+  next = "/",
+  oauthCallbackError = false,
+}: {
+  mode: AuthFormMode;
+  next?: string;
+  oauthCallbackError?: boolean;
+}) {
   const content = formContent[mode];
   const [state, formAction, isPending] = useActionState(
     async (
@@ -194,6 +221,13 @@ export function AuthForm({ mode }: { mode: AuthFormMode }) {
     },
     initialState,
   );
+  const [googleState, googleFormAction, isGooglePending] = useActionState(
+    async (
+      _previousState: { success: boolean; message: string },
+      formData: FormData,
+    ) => signInWithGoogle(formData),
+    { success: true, message: "" },
+  );
 
   const emailError = state.fieldErrors.email;
   const passwordError = state.fieldErrors.password;
@@ -213,7 +247,24 @@ export function AuthForm({ mode }: { mode: AuthFormMode }) {
         </p>
       </header>
 
-      {(mode === "login" || mode === "signup") && <GoogleSignInNotice />}
+      {mode === "login" && oauthCallbackError && (
+        <p
+          role="alert"
+          aria-live="polite"
+          className="mt-6 rounded-control border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-800"
+        >
+          Google sign-in couldn&apos;t be completed. Please try again.
+        </p>
+      )}
+
+      {(mode === "login" || mode === "signup") && (
+        <GoogleSignInButton
+          action={googleFormAction}
+          isPending={isGooglePending}
+          message={googleState.success ? "" : googleState.message}
+          next={next}
+        />
+      )}
 
       {(mode === "login" || mode === "signup") && (
         <div className="my-6 flex items-center gap-3" aria-hidden="true">
