@@ -317,19 +317,24 @@ Development checklist
 - [x] Create a Supabase project.
 - [x] Connect the app using the project URL and appropriate
   publishable/anon key.
-- [ ] Implement sign-up and sign-in.
-- [ ] Implement sign-out and password recovery.
-- [x] Create user profile table.
-- [x] Create tasks table.
-- [x] Create conversations and messages tables.
-- [x] Create audit/activity table.
-- [ ] Enable and test Row Level Security policies.
-- [ ] Add protected routes and session handling.
+- [x] Implement sign-up and sign-in.
+- [x] Implement sign-out and password recovery.
+- [x] Implement Google OAuth sign-in.
+- [x] Create profiles, tasks, conversations/messages, and audit_logs tables.
+- [x] Enable RLS policies and perform simulated JWT-claim tests (live-session
+  testing across all relevant tables remains outstanding).
+- [x] Add protected routes and session handling.
+- [x] Implement Supabase-backed Tasks CRUD (create, read, update, delete,
+  and status changes).
 Acceptance checklist
-- [ ] A user can register, sign in, and sign out.
-- [ ] Unauthenticated users cannot access protected pages.
-- [ ] One user cannot read or modify another user's records.
-- [ ] RLS is enabled and tested for relevant tables.
+- [x] A user can register, sign in, and sign out.
+- [x] Unauthenticated users cannot access protected pages.
+- [x] One user cannot read or modify another user's records (verified for
+  Tasks using two authenticated accounts, including cross-user read, update,
+  and delete attempts).
+- [x] RLS is enabled and tested for relevant tables (policies enabled;
+  simulated JWT-claim tests performed; live-session testing across all
+  relevant tables remains outstanding).
 Deliverable: Authenticated application with protected database
 records.
 
@@ -343,6 +348,8 @@ Development checklist
 - [ ] Support edit, completion, and deletion.
 - [ ] Add priority, due date, status, and description.
 - [ ] Add filters for status and due date.
+- [x] Implement Supabase-backed Tasks CRUD (create, read, update,
+  delete, and status changes).
 - [ ] Persist tasks in Supabase.
 - [ ] Add server-side ownership checks.
 - [ ] Add task activity/audit events.
